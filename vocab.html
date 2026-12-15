@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سطر — المفردات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-ar">سطر</span>
+        <span class="brand-en">satr</span>
+      </a>
+      <div class="side-owner">إلياس</div>
+
+      <nav class="side-nav" aria-label="التنقل">
+        <a href="index.html">الرئيسية</a>
+        <a href="stories.html">القصص</a>
+        <a href="passages.html">النصوص</a>
+        <a href="vocab.html" class="is-active">مفردات</a>
+        <a href="listen.html">الاستماع</a>
+        <a href="write.html">الكتابة</a>
+      </nav>
+      <div class="side-foot"><span class="mono">v 1.0 — نسخة تجريبية</span></div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="en">Vocabulary</span>
+          <span class="ar">مفردات</span>
+        </div>
+        <div class="controls">
+          <div class="lang-switch" role="group" aria-label="لغة الترجمة">
+            <button type="button" data-lang="ar" class="is-on" aria-pressed="true">عربي</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">◐</button>
+          <span class="user"><i>ض</i><span>ضيف</span></span>
+        </div>
+      </header>
+
+      <div class="page">
+        <div class="page-head">
+          <span class="kicker">Words</span>
+          <h1>موضوعات المفردات</h1>
+          <p>اختر موضوعًا. كل موضوع 50 كلمة أو أكثر، مع النطق والترجمة.</p>
+        </div>
+
+        <div class="section-head">
+          <h2>دروس الكلمات</h2>
+          <span class="more">3 دروس</span>
+        </div>
+
+        <a class="lesson-banner" href="word.html?unit=cafe">
+          <span>
+            <span class="mono">Words · A1</span>
+            <strong>درس اليوم: في المقهى</strong>
+            <span class="sub">8 كلمات: بطاقة لكل كلمة ثم سؤال معنى.</span>
+          </span>
+          <span class="start">ابدأ</span>
+        </a>
+
+        <a class="lesson-banner" href="word.html?unit=travel">
+          <span>
+            <span class="mono">Words · A2</span>
+            <strong>في السفر</strong>
+            <span class="sub">8 كلمات: المطار والقطار والتذكرة.</span>
+          </span>
+          <span class="start">ابدأ</span>
+        </a>
+
+        <a class="lesson-banner" href="word.html?unit=work">
+          <span>
+            <span class="mono">Words · B1</span>
+            <strong>في العمل</strong>
+            <span class="sub">8 كلمات: الاجتماع والموعد النهائي والراتب.</span>
+          </span>
+          <span class="start">ابدأ</span>
+        </a>
+
+        <div class="section-head">
+          <h2>مبتدئ</h2>
+          <span class="more">8 موضوعات</span>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+
+        <p class="note">18 كلمة تعلّمتها · 10 كلمات تنتظر المراجعة · 4 دقائق للمراجعة.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# مفتاح الصوت — لا يُرفع أبدًا
+config.js
+
+# مجلد النشر المبني (يُبنى من الملفات الأصلية)
+dist/
+
+# أرشيفات ولقطات وملفات تجارب لا تخص الموقع
+*.zip
+*.png
+*.mp4
+3d-story-video/
+claude-lowpoly.html
+new-video.html
+shooter.html
+shooter2.html
+what-is-3d*.html

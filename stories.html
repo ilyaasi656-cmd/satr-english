@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سطر — القصص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-ar">سطر</span>
+        <span class="brand-en">satr</span>
+      </a>
+      <div class="side-owner">إلياس</div>
+
+      <nav class="side-nav" aria-label="التنقل">
+        <a href="index.html">الرئيسية</a>
+        <a href="stories.html" class="is-active">القصص</a>
+        <a href="passages.html">النصوص</a>
+        <a href="vocab.html">مفردات</a>
+        <a href="listen.html">الاستماع</a>
+        <a href="write.html">الكتابة</a>
+      </nav>
+      <div class="side-foot"><span class="mono">v 1.0 — نسخة تجريبية</span></div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="en">Stories</span>
+          <span class="ar">القصص</span>
+        </div>
+        <div class="controls">
+          <div class="lang-switch" role="group" aria-label="لغة الترجمة">
+            <button type="button" data-lang="ar" class="is-on" aria-pressed="true">عربي</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">◐</button>
+          <span class="user"><i>ض</i><span>ضيف</span></span>
+        </div>
+      </header>
+
+      <div class="page">
+        <div class="page-head">
+          <div class="row">
+            <div>
+              <span class="kicker">Stories</span>
+              <h1>ابدأ من هنا</h1>
+              <p>قصص قصيرة كاملة. اقرأ القصة في جلسة واحدة، مع ترجمة تحت كل سطر.</p>
+            </div>
+            <div class="filters" role="group" aria-label="تصفية حسب المستوى">
+              <button type="button" data-level="all" class="is-on">الكل · 15</button>
+              <button type="button" data-level="A1">A1 · مبتدئ</button>
+              <button type="button" data-level="A2">A2 · أساسي</button>
+              <button type="button" data-level="B1">B1 · متوسط</button>
+              <button type="button" data-level="B2">B2 · متقدم</button>
+              <button type="button" data-level="C1">C1 · إجادة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-grid" id="storyGrid"></div>
+
+        <p class="note">15 قصة · 103 سطور · حوالي 42 دقيقة قراءة.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سطر — قراءة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-ar">سطر</span>
+        <span class="brand-en">satr</span>
+      </a>
+      <div class="side-owner">إلياس</div>
+
+      <nav class="side-nav" aria-label="التنقل">
+        <a href="index.html">الرئيسية</a>
+        <a href="stories.html" class="is-active">القصص</a>
+        <a href="passages.html">النصوص</a>
+        <a href="vocab.html">مفردات</a>
+        <a href="listen.html">الاستماع</a>
+        <a href="write.html">الكتابة</a>
+      </nav>
+      <div class="side-foot"><span class="mono">v 1.0 — نسخة تجريبية</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <a class="brand" href="stories.html" aria-label="رجوع إلى القصص">
+            <span class="brand-ar">سطر</span>
+          </a>
+          <span class="en" id="mediaTitleTop"></span>
+          <span class="ar">قراءة</span>
+        </div>
+        <div class="controls">
+          <div class="lang-switch" role="group" aria-label="لغة الترجمة">
+            <button type="button" data-lang="ar" class="is-on" aria-pressed="true">عربي</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">◐</button>
+          <span class="user"><i>ض</i><span>ضيف</span></span>
+        </div>
+      </header>
+
+      <section class="reader-shell" id="readerShell" aria-label="قارئ القصة">
+        <div class="reader-side">
+          <header class="reader-head">
+            <div class="reader-id">
+              <span class="media-tag" id="mediaLevel">A2</span>
+              <div>
+                <p class="reader-title" id="mediaTitle"></p>
+                <p class="reader-sub" id="mediaSub"></p>
+              </div>
+            </div>
+            <span class="reader-meta mono" id="mediaTime">3 دقائق</span>
+          </header>
+
+          <div class="reader-progress">
+            <div class="bar"><i id="barFill"></i></div>
+            <span class="count" id="count">1 / 8</span>
+          </div>
+
+          <div class="reader-body" id="storyBody"></div>
+
+          <section class="quick-check" id="quickCheck" hidden aria-label="تحقق سريع">
+            <span class="qc-label">تحقق سريع</span>
+            <p class="qc-progress mono" id="qcProgress"></p>
+            <p class="qc-q" id="qcQ" lang="en"></p>
+            <div class="qc-opts" id="qcOpts"></div>
+            <div class="qc-result" id="qcResult" hidden>
+              <p class="qc-verdict" id="qcVerdict"></p>
+              <p class="qc-answer" id="qcAnswer"></p>
+              <p class="qc-why" id="qcWhy" lang="en"></p>
+            </div>
+            <button type="button" class="w-btn primary" id="qcNext" hidden>متابعة</button>
+          </section>
+
+          <div class="reader-foot">
+            <div class="left">
+              <button type="button" class="ghost ghost-sm speak-btn" id="speakBtn" aria-pressed="false">▶ استمع للقصة</button>
+              <button type="button" class="ghost ghost-sm" id="trBtn" aria-pressed="true">الترجمة</button>
+            </div>
+            <div class="right">
+              <span class="hint" id="hint">اضغط أي جملة لتسمعها وحدها.</span>
+            </div>
+          </div>
+
+          </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

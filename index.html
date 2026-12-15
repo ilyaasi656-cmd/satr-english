@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سطر — الرئيسية</title>
+  <meta name="description" content="قصص ونصوص ومفردات إنجليزية، مع ترجمة تحت كل سطر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-ar">سطر</span>
+        <span class="brand-en">satr</span>
+      </a>
+
+      <div class="side-owner">إلياس</div>
+
+      <nav class="side-nav" aria-label="التنقل">
+        <a href="index.html" class="is-active">الرئيسية</a>
+        <a href="stories.html">القصص</a>
+        <a href="passages.html">النصوص</a>
+        <a href="vocab.html">مفردات</a>
+        <a href="listen.html">الاستماع</a>
+        <a href="write.html">الكتابة</a>
+      </nav>
+
+      <div class="side-foot">
+        <span class="mono">v 1.0 — نسخة تجريبية</span>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="en">Home</span>
+          <span class="ar">الرئيسية</span>
+        </div>
+        <div class="controls">
+          <div class="lang-switch" role="group" aria-label="لغة الترجمة">
+            <button type="button" data-lang="ar" class="is-on" aria-pressed="true">عربي</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">◐</button>
+          <span class="user"><i>ض</i><span>ضيف</span></span>
+        </div>
+      </header>
+
+      <div class="page home-page">
+        <section class="home-hero">
+          <img class="home-hero-img" src="assets/hero-reading.jpg" alt="" loading="eager" />
+          <div class="home-hero-veil" aria-hidden="true"></div>
+          <div class="home-hero-inner">
+          <span class="home-kicker" data-reveal>Learn English line by line</span>
+          <h1 data-reveal>كل سطر خطوة.<br /><span>اقرأ، اسمع، اكتب.</span></h1>
+          <p class="home-lead" data-reveal>
+            قصص قصيرة ونصوص متدرجة من A1 إلى C1. جملة واحدة كل مرة،
+            مع ترجمة واضحة وسؤال صغير يتأكد أنك فهمت.
+          </p>
+          <div class="home-actions" data-reveal>
+            <a class="w-btn primary" href="stories.html">ابدأ قصة</a>
+            <a class="w-btn" href="vocab.html">تعلّم كلمات</a>
+          </div>
+          <div class="home-levels" data-reveal>
+            <span class="lbl">المستويات</span>
+            <div class="home-track">
+              <a href="stories.html">A1</a>
+              <a href="stories.html">A2</a>
+              <a href="stories.html">B1</a>
+              <a href="stories.html">B2</a>
+              <a href="stories.html">C1</a>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="home-stats" aria-label="ملخص التعلّم">
+          <div class="home-stat" data-reveal><b data-count="15">0</b><span>قصة متاحة</span></div>
+          <div class="home-stat" data-reveal><b data-count="4">0</b><span>قصص مكتملة</span></div>
+          <div class="home-stat" data-reveal><b data-count="103">0</b><span>سطرًا للقراءة</span></div>
+          <div class="home-stat" data-reveal><b data-count="24">0</b><span>كلمة في الدروس</span></div>
+        </section>
+
+        <section class="home-split">
+          <a class="home-tile" href="passages.html" data-reveal>
+            <div class="home-tile-media"><img src="assets/market.jpg" alt="سوق خضار وفاكهة" loading="lazy" /></div>
+            <span class="tile-tag">Reading · قراءة</span>
+            <h2>Passages</h2>
+            <p>نصوص قصيرة متدرجة، للتحضير لاختبار آيلتس وللقراءة اليومية.</p>
+            <div class="chips"><span class="chip">A1</span><span class="chip">A2</span><span class="chip">B1</span><span class="chip">B2</span><span class="chip">C1</span></div>
+          </a>
+          <a class="home-tile" href="vocab.html" data-reveal>
+            <div class="home-tile-media"><img src="assets/colours.jpg" alt="ألوان تعليمية" loading="lazy" /></div>
+            <span class="tile-tag">Words · مفردات</span>
+            <h2>Vocabulary</h2>
+            <p>ثلاثة دروس كلمات، بطاقة لكل كلمة ثم سؤال معنى.</p>
+            <div class="chips"><span class="chip">المقهى</span><span class="chip">السفر</span><span class="chip">العمل</span></div>
+          </a>
+        </section>
+
+        <div class="section-head">
+          <h2>قصص مقترحة</h2>
+          <a class="more" href="stories.html">كل القصص ←</a>
+        </div>
+        <div class="story-grid" id="homeStories"></div>
+
+        <div class="home-strip" data-reveal>
+          <img src="assets/bakery.jpg" alt="خبز طازج في مخبز" loading="lazy" />
+          <div>
+            <h2>مكان هادئ للقراءة كل يوم</h2>
+            <p>اختر قصة قصيرة، اقرأها بصوت يتبع كل سطر، ثم أجب عن السؤال الصغير. خمس دقائق تكفي لتكبر اللغة.</p>
+            <a class="w-btn" href="listen.html">جرّب الاستماع</a>
+          </div>
+        </div>
+
+        <p class="note">سطر موقع تجريبي لتدريب القراءة. كل النصوص أصلية. Photos: Unsplash.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
