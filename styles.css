@@ -121,16 +121,6 @@ h1, h2, h3 { margin: 0; }
   color: var(--faint);
 }
 
-.home-video { margin: 34px 0 26px; }
-.home-video video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
 .site-credit {
   padding: 4px 0 26px;
   text-align: center;
