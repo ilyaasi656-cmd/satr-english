@@ -121,23 +121,24 @@ h1, h2, h3 { margin: 0; }
   color: var(--faint);
 }
 
-.side-owner {
-  padding-inline-start: 9px;
-  margin: 2px 0 18px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  line-height: 1.5;
-  letter-spacing: 0.14em;
-  color: var(--faint);
+.home-video { margin: 34px 0 26px; }
+.home-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-.side-owner::before {
-  content: "";
-  display: inline-block;
-  width: 12px;
-  height: 1px;
-  margin-inline-end: 8px;
-  vertical-align: 3px;
-  background: var(--line);
+
+.site-credit {
+  padding: 4px 0 26px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  opacity: 0.8;
 }
 
 .side-nav { display: flex; flex-direction: column; gap: 4px; }

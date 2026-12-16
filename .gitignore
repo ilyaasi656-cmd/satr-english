@@ -8,6 +8,7 @@ dist/
 *.zip
 *.png
 *.mp4
+!assets/video-wide.mp4
 3d-story-video/
 claude-lowpoly.html
 new-video.html

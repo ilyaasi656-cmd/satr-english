@@ -87,7 +87,10 @@
   }
 
   // وضع الصوت: جهاز (افتراضي) أو عالٍ سحابي (Speechify). المفتاح يُقرأ مرة عند البدء.
-  let voiceMode = localStorage.getItem("satr-voice-mode") === "cloud" ? "cloud" : "device";
+  // الافتراضي صوت سحابي عالٍ إن كان الموقع مخدومًا (https أو خادم محلي). وإلا صوت الجهاز.
+  const savedMode = localStorage.getItem("satr-voice-mode");
+  const canReachServer = location.protocol === "https:" || location.protocol === "http:";
+  let voiceMode = savedMode ? (savedMode === "device" ? "device" : "cloud") : (canReachServer ? "cloud" : "device");
   const cloudKey = (window.SATR_TTS_KEY || "").trim();
   const cloudApi = cloudKey ? "https://api.speechify.ai/v1/audio/speech" : "/api/tts";
   const cloudVoices = { girl: "sabrina", man: "alfonso", manGb: "alec" };
@@ -107,8 +110,26 @@
     window.speechSynthesis.speak(u);
   }
 
+  // ذاكرة صغيرة داخل الصفحة: نفس الجملة بصوت واحد لا تُطلب مرتين.
+  const cloudCache = new Map();
+
   async function speakCloud(text, onend) {
     const my = ++cloudToken;
+    const cacheKey = voiceGender + "|" + voiceAccent + "|" + text;
+    const cached = cloudCache.get(cacheKey);
+    if (cached) {
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        const audio0 = new Audio(cached);
+        audio0.dataset.cloud = "1";
+        document.body.appendChild(audio0);
+        cloudAudio = audio0;
+        audio0.onended = () => { audio0.remove(); if (cloudAudio === audio0) cloudAudio = null; if (onend) onend(); };
+        audio0.onerror = () => { audio0.remove(); if (cloudAudio === audio0) cloudAudio = null; if (onend) onend(); };
+        await audio0.play();
+        return;
+      } catch (e) { /* يُعاد الطلب من الخادم */ }
+    }
     // بلا مفتاح مباشر: نطلب من خادم الموقع نفسه (/api/tts) الذي يحمل المفتاح.
     try {
       const res = await fetch(cloudApi, {
@@ -130,12 +151,15 @@
       if (!data || !data.audio_data) throw new Error("no audio");
       const bytes = Uint8Array.from(atob(data.audio_data), (c) => c.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
-      const audio = new Audio(url);
+      if (cloudCache.size < 200) cloudCache.set(cacheKey, url);
+      else URL.revokeObjectURL(url);
+      const src = cloudCache.has(cacheKey) ? cloudCache.get(cacheKey) : url;
+      const audio = new Audio(src);
       audio.dataset.cloud = "1";
       document.body.appendChild(audio);
       cloudAudio = audio;
-      audio.onended = () => { URL.revokeObjectURL(url); audio.remove(); if (cloudAudio === audio) cloudAudio = null; if (onend) onend(); };
-      audio.onerror = () => { URL.revokeObjectURL(url); audio.remove(); if (cloudAudio === audio) cloudAudio = null; if (onend) onend(); };
+      audio.onended = () => { audio.remove(); if (cloudAudio === audio) cloudAudio = null; if (onend) onend(); };
+      audio.onerror = () => { audio.remove(); if (cloudAudio === audio) cloudAudio = null; if (onend) onend(); };
       await audio.play();
     } catch (e) {
       if (my === cloudToken) speakLocal(text, onend);
@@ -537,7 +561,7 @@
       }
       if (i >= total) {
         stopSpeech();
-        hint.textContent = "انتهت القصة. أجب عن السؤال.";
+        hint.textContent = "انتهت القصة.";
         revealQuiz();
         return;
       }
