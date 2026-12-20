@@ -15,3 +15,8 @@ new-video.html
 shooter.html
 shooter2.html
 what-is-3d*.html
+
+.env
+
+# أرشيف اللقطات والتجارب ومشاريع الفيديو
+_archive/
